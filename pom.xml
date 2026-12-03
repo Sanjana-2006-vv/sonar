@@ -7,18 +7,14 @@
     <artifactId>SimpleCalculator</artifactId>
     <version>1.0-SNAPSHOT</version>
 
-    <properties>
-        <maven.compiler.release>17</maven.compiler.release>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <junit.version>5.10.2</junit.version>
-         <maven.compiler.source>17</maven.compiler.source>
-         <maven.compiler.target>17</maven.compiler.target>
-
-         <sonar.projectKey>simple-calculator1</sonar.projectKey>
-         <sonar.projectName>Simple Calculator</sonar.projectName>
-         <sonar.host.url>http://localhost:9000</sonar.host.url>
-          <sonar.token>${env.SONAR_TOKEN}</sonar.token>
-    </properties>
+<properties>
+     <!-- Retain the Java version already used by the project>
+     <maven.compiler.source&gt;17&lt;/maven.compiler.source>
+     <maven.compiler.target&gt;17&lt;/maven.compiler.target>
+     <sonar.projectKey&gt;simple-calculator&lt;/sonar.projectKey>
+      <sonar.projectName&gt;Simple Calculator&lt;/sonar.projectName>
+      <sonar.host.url&gt;http://localhost:9000&lt;/sonar.host.url>
+</properties>
 
     <dependencies>
         <dependency>
