@@ -1,28 +1,121 @@
-
 pipeline {
     agent any
 
-    tools {
-       maven 'Maven3'
+    environment {
+        DOCKER_IMAGE = '4vv24ci149/jenkins-java-app'
+        DOCKER_CREDENTIALS = 'dockerhub-credentials'
     }
 
     stages {
-        stage('Git Checkout') {
+
+        stage('Checkout') {
             steps {
-                checkout scm
+                git branch: 'main',
+                    url: 'pipeline {
+    agent any
+
+    environment {
+        DOCKER_IMAGE = 'rashmi2122/jenkins-java-app'
+        DOCKER_CREDENTIALS = 'dockerhub-credentials'
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/Sanjana-2006-vv/sonar.git'
             }
         }
 
-        stage('Build') {
+        stage('Build Application') {
             steps {
                 bat 'mvn clean package'
             }
         }
 
-        stage('SonarQube Analysis') {
+        stage('Build Docker Image') {
             steps {
-                echo 'Starting SonarQube analysis'
+                script {
+                    docker.build("${DOCKER_IMAGE}:${BUILD_NUMBER}")
+                }
             }
+        }
+
+        stage('Push Docker Image') {
+            steps {
+                script {
+                    docker.withRegistry(
+                        'https://index.docker.io/v1/',
+                        DOCKER_CREDENTIALS
+                    ) {
+                        docker.image(
+                            "${DOCKER_IMAGE}:${BUILD_NUMBER}"
+                        ).push()
+
+                        docker.image(
+                            "${DOCKER_IMAGE}:${BUILD_NUMBER}"
+                        ).push('latest')
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Docker image successfully pushed to Docker Hub!'
+        }
+
+        failure {
+            echo 'Pipeline execution failed!'
+        }
+    }
+}'
+            }
+        }
+
+        stage('Build Application') {
+            steps {
+                bat 'mvn clean package'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                script {
+                    docker.build("${DOCKER_IMAGE}:${BUILD_NUMBER}")
+                }
+            }
+        }
+
+        stage('Push Docker Image') {
+            steps {
+                script {
+                    docker.withRegistry(
+                        'https://index.docker.io/v1/',
+                        DOCKER_CREDENTIALS
+                    ) {
+                        docker.image(
+                            "${DOCKER_IMAGE}:${BUILD_NUMBER}"
+                        ).push()
+
+                        docker.image(
+                            "${DOCKER_IMAGE}:${BUILD_NUMBER}"
+                        ).push('latest')
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Docker image successfully pushed to Docker Hub!'
+        }
+
+        failure {
+            echo 'Pipeline execution failed!'
         }
     }
 }
